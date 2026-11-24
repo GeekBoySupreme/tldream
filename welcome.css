@@ -1,0 +1,311 @@
+/* ===== Welcome: first run, and the book button in the sidebar (welcome.js) ===== */
+
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(4, 5, 7, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.28s var(--ease-out);
+}
+
+.welcome-overlay[hidden] {
+    display: none;
+}
+
+.welcome-overlay.open {
+    opacity: 1;
+}
+
+.welcome-modal {
+    position: relative;
+    width: min(1120px, 100%);
+    height: min(720px, 100%);
+    display: grid;
+    /* the manuscript margin is a narrow strip down the right-hand side */
+    grid-template-columns: minmax(0, 1fr) 290px;
+    background: #111317;
+    border: 1px solid #23272e;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+    transform: translateY(16px) scale(0.985);
+    transition: transform 0.5s var(--ease-out);
+}
+
+.welcome-overlay.open .welcome-modal {
+    transform: none;
+}
+
+/* ---- left: what it is, how to use it ---- */
+
+.welcome-copy {
+    display: flex;
+    flex-direction: column;
+    padding: 36px 40px 28px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.welcome-copy::-webkit-scrollbar {
+    display: none;
+}
+
+.welcome-brand {
+    margin-bottom: 26px;
+}
+
+.welcome-brand .sidebar-brand-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.welcome-brand .sidebar-brand-word {
+    font-size: 17px;
+}
+
+.welcome-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.welcome-lede {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 70ch;
+    margin-bottom: 26px;
+}
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 32px;
+    margin-bottom: 28px;
+}
+
+.welcome-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+/* a small blue tick before each heading */
+.welcome-section h3::before {
+    content: '';
+    width: 14px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--brand-blue);
+    flex-shrink: 0;
+}
+
+.welcome-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.welcome-section li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.welcome-section li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.7em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #4a4f58;
+}
+
+.welcome-section kbd {
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #1b1e24;
+    border: 1px solid #2a2e36;
+    color: #c9ccd3;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.welcome-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.welcome-actions .btn.welcome-cta {
+    background-color: var(--brand-blue);
+    color: #fff;
+}
+
+.welcome-actions .btn.welcome-cta:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--brand-blue) 88%, #fff);
+}
+
+.welcome-actions .btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.welcome-actions .btn:focus-visible,
+.welcome-close:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+}
+
+.welcome-fineprint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #6f747d;
+}
+
+/* ---- right: the living manuscript margin ---- */
+
+.welcome-art {
+    position: relative;
+    overflow: hidden;
+    background: #efe3c8;
+}
+
+.welcome-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    /* the page "develops" when the modal opens, then drifts like a living photograph */
+    filter: sepia(0.9) contrast(0.75) brightness(1.08) blur(2px);
+    transform: scale(1.04);
+    transition: filter 1.6s var(--ease-out) 0.15s;
+}
+
+.welcome-overlay.open .welcome-art img {
+    filter: none;
+    animation: welcome-drift 32s ease-in-out infinite alternate;
+}
+
+@keyframes welcome-drift {
+    0%   { transform: scale(1.04) translate(0, 0); }
+    50%  { transform: scale(1.09) translate(-1.2%, 0.8%); }
+    100% { transform: scale(1.05) translate(1%, -1%); }
+}
+
+/* where the page meets the dark panel */
+.welcome-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 14px 0 24px -14px rgba(0, 0, 0, 0.55);
+}
+
+.welcome-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(28, 20, 12, 0.55);
+    border: 1px solid rgba(243, 234, 210, 0.18);
+    color: #f3ead2;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: background 0.15s ease, transform 0.2s var(--ease-spring);
+}
+
+button:not(.color-swatch).welcome-close {
+    border-radius: 50% !important;
+}
+
+.welcome-close:hover {
+    background: rgba(28, 20, 12, 0.8);
+    transform: scale(1.06);
+}
+
+.welcome-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 980px) {
+    .welcome-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .welcome-modal {
+        grid-template-columns: minmax(0, 1fr) 200px;
+    }
+}
+
+@media (max-width: 760px) {
+    .welcome-modal {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 160px minmax(0, 1fr);
+    }
+
+    .welcome-art {
+        order: -1;
+    }
+
+    .welcome-art img {
+        object-position: 50% 12%;
+    }
+
+    .welcome-copy {
+        padding: 28px 28px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-overlay,
+    .welcome-modal,
+    .welcome-art img {
+        transition: none;
+    }
+
+    .welcome-overlay.open .welcome-art img {
+        animation: none;
+    }
+}

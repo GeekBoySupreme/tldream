@@ -1123,7 +1123,7 @@ button.canvas-settings-close:hover {
 }
 
 .cs-label output {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     font-size: 11.5px;
     color: var(--text-secondary);
 }

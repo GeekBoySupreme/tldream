@@ -10,6 +10,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="image-studio.css">
+    <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
     <!-- Mobile block: pure CSS, gated entirely by the media query below, so it
@@ -33,6 +34,9 @@
                 <span class="sidebar-brand-word" aria-hidden="true"><span class="brand-letter" data-pair="0">t</span><span class="brand-letter" data-pair="0">l</span><span class="brand-letter" data-pair="1">d</span><span class="brand-letter" data-pair="1">r</span><span class="brand-letter" data-pair="2">e</span><span class="brand-letter" data-pair="2">a</span><span class="brand-letter" data-pair="0">m</span><span class="brand-letter" data-pair="0">;</span></span>
             </h1>
             <div class="sidebar-header-actions">
+                <button class="settings-toggle" id="welcome-btn" aria-label="How tldream works" title="How tldream works">
+                    <i data-lucide="book-open"></i>
+                </button>
                 <button class="settings-toggle" id="settings-btn" aria-label="Open settings" title="Open settings">
                     <i data-lucide="settings-2"></i>
                 </button>
@@ -67,8 +71,8 @@
   <div class="composer" id="composer">
     <div class="attachments-tray" id="attachments-tray"></div>
     <div class="reply-preview" id="reply-preview">
-      <button class="pill-close" id="close-reply"><i data-lucide="x"></i></button>
       <div class="reply-preview-text" id="reply-preview-text"></div>
+      <button type="button" class="reply-clear" id="close-reply" aria-label="Stop replying" title="Stop replying (Esc)"><i data-lucide="x"></i></button>
     </div>
     <div class="editor-container" id="editor-container">
       <div id="editor" contenteditable="true" placeholder="Type a message..." spellcheck="false"></div>
@@ -305,6 +309,75 @@
         </div>
     </div>
 
+    <!-- First-run welcome (welcome.js) -->
+    <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+        <div class="welcome-modal">
+            <div class="welcome-copy">
+                <div class="sidebar-brand welcome-brand" aria-label="tldream">
+                    <svg class="sidebar-brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="4.5" cy="19.5" r="2" fill="currentColor"/>
+                        <path d="M13.413 2.71502C13.4302 2.71346 13.4408 2.71253 13.4582 2.71228C14.3102 2.69925 15.1311 3.03223 15.7333 3.63511C16.4363 4.33812 16.6571 5.13299 16.6568 6.09799C16.8045 6.03638 17.0222 5.97134 17.1775 5.93723C17.9888 5.76176 18.8365 5.91262 19.5374 6.35717C20.2562 6.81531 20.7591 7.54463 20.932 8.37928C21.1031 9.18843 20.9483 10.0324 20.5009 10.7281C20.0695 11.395 19.3673 11.9253 18.5847 12.0921C18.6282 12.1377 18.6696 12.1853 18.7087 12.2347C19.1988 12.8648 19.4138 13.7339 19.3121 14.5223C19.2039 15.3591 18.7671 16.1184 18.098 16.6325C17.438 17.1423 16.6025 17.3688 15.7755 17.2621C14.765 17.127 14.1392 16.6538 13.5401 15.8699C13.5199 15.8351 13.5337 15.847 13.5 15.8305C13.4011 15.9075 13.3118 16.0632 13.2284 16.1612C12.085 17.5045 10.1502 17.6628 8.79159 16.5503C8.15869 16.0225 7.75744 15.268 7.6737 14.4482C7.58893 13.5597 7.83686 12.7786 8.40215 12.0931C8.21724 12.0537 8.07336 12.0056 7.89923 11.9282C7.11965 11.5875 6.51038 10.9469 6.20916 10.1512C5.91032 9.3724 5.93247 8.50692 6.27072 7.74443C6.61988 6.97043 7.26201 6.36668 8.05606 6.06586C8.75254 5.80084 9.65144 5.79497 10.3356 6.10026C10.3327 5.61046 10.3736 5.17679 10.5577 4.71795C11.0439 3.50561 12.1242 2.77686 13.413 2.71502Z" fill="currentColor"/>
+                    </svg>
+                    <span class="sidebar-brand-word" aria-hidden="true"><span class="brand-letter" data-pair="0">t</span><span class="brand-letter" data-pair="0">l</span><span class="brand-letter" data-pair="1">d</span><span class="brand-letter" data-pair="1">r</span><span class="brand-letter" data-pair="2">e</span><span class="brand-letter" data-pair="2">a</span><span class="brand-letter" data-pair="0">m</span><span class="brand-letter" data-pair="0">;</span></span>
+                </div>
+
+                <h2 class="welcome-title" id="welcome-title">One chat, many minds.</h2>
+                <p class="welcome-lede">tldream is a group chat where the other members are AI bots, each with its own model, personality and speciality. Ask one, ask a few, or ask them all, and read their answers side by side. Some talk; some paint.</p>
+
+                <div class="welcome-grid">
+                    <section class="welcome-section">
+                        <h3>Talk to several bots at once</h3>
+                        <ul>
+                            <li>Type <kbd>@</kbd> and an alias, like <kbd>@angel</kbd>, to bring a bot in. <kbd>@all</kbd> asks every bot. With no mention, the bot you last spoke to answers.</li>
+                            <li>Reply to a message to address that bot directly. It sees what you replied to, so follow-ups stay on topic.</li>
+                            <li>Attach images and files with the paperclip. Dictate with the mic, and speak loud or soft: the bots are told how you said it.</li>
+                        </ul>
+                    </section>
+
+                    <section class="welcome-section">
+                        <h3>Make bots your own</h3>
+                        <ul>
+                            <li>Every bot has a provider and model, a name, an alias, a colour and a system prompt. Edit them in Settings, or make new ones.</li>
+                            <li>Your first key brings two starters: the Angel and the Devil, one on each shoulder.</li>
+                            <li>On OpenRouter, any model slug from openrouter.ai/models works, so a new model is a paste away.</li>
+                        </ul>
+                    </section>
+
+                    <section class="welcome-section">
+                        <h3>Paint and rework images</h3>
+                        <ul>
+                            <li>Pixi is the built-in image bot, added once you have an OpenRouter or Gemini key. Ask <kbd>@pixi</kbd> for a picture; attach a photo to paint from it.</li>
+                            <li>Reply to a painted image to ask for changes, and Pixi repaints from the original.</li>
+                            <li>Click any painted image to open the canvas. There you can spin off style variants, edit with a prompt, scribble notes straight onto the picture and regenerate from them, download a PNG, or send a result back to the chat. Each result branches off its parent, so you can always go back.</li>
+                        </ul>
+                    </section>
+
+                    <section class="welcome-section">
+                        <h3>Remember, fork, forget</h3>
+                        <ul>
+                            <li>Bots remember what matters across chats. Memories collect in a primary store and drift into long-term clusters you can browse as islands.</li>
+                            <li>Fork a conversation to try another path without losing this one. Make a chat incognito to keep it off disk.</li>
+                            <li>Delete chats, memories, or everything from the Danger zone in Settings.</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <div class="welcome-actions">
+                    <button type="button" class="btn welcome-cta" id="welcome-primary">
+                        <i data-lucide="key-round"></i><span id="welcome-primary-label">Add your first API key</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary welcome-cta-secondary" id="welcome-secondary">Open API key settings</button>
+                </div>
+                <p class="welcome-fineprint">Keys and chats stay in this browser. Each key is sent only to its own provider.</p>
+            </div>
+
+            <div class="welcome-art" aria-hidden="true">
+                <img src="welcome-art.svg" alt="">
+            </div>
+            <button type="button" class="welcome-close" id="welcome-close" aria-label="Close welcome" title="Close (Esc)"><i data-lucide="x"></i></button>
+        </div>
+    </div>
+
     <!-- Memory Modal -->
     <div class="memory-modal-overlay" id="memory-modal-overlay">
         <div class="memory-modal">
@@ -416,6 +489,7 @@
 <script src="symbol-picker.js"></script>
 <script src="tactile-buttons.js"></script>
 <script src="number-input.js"></script>
+<script src="welcome.js"></script>
 <script src="script.js"></script>
 <script src="image-studio.js"></script>
 </body>

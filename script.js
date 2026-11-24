@@ -2545,8 +2545,11 @@ Respond ONLY with the JSON object.`;
             // Load memory settings
             await loadMemorySettings();
             
-            // Check if API keys exist
-            if (apiKeys.length === 0) {
+            // First run: the welcome explains the app and leads into key setup.
+            // After that, a missing key goes straight to the setup modal.
+            if (window.Welcome && !Welcome.hasSeen()) {
+                await openWelcome();
+            } else if (apiKeys.length === 0) {
                 showSetupModal();
             }
             
@@ -2576,6 +2579,7 @@ Respond ONLY with the JSON object.`;
 
             // Settings panel
             document.getElementById('settings-btn').addEventListener('click', openSettingsPanel);
+            document.getElementById('welcome-btn').addEventListener('click', openWelcome);
             document.getElementById('close-settings').addEventListener('click', closeSettingsPanel);
             
             // Close settings when clicking overlay background
@@ -2626,7 +2630,10 @@ Respond ONLY with the JSON object.`;
             sendBtn.addEventListener('touchstart', handlePressStart, { passive: false });
             
             // Reply preview
-            document.getElementById('close-reply').addEventListener('click', hideReplyPreview);
+            document.getElementById('close-reply').addEventListener('click', () => {
+                hideReplyPreview();
+                document.getElementById('editor').focus();
+            });
 
             // Memory modal
             document.getElementById('close-memory-modal').addEventListener('click', closeMemoryModal);
@@ -2694,6 +2701,24 @@ Respond ONLY with the JSON object.`;
         }
 
         // =============================================
+        // WELCOME
+        // =============================================
+        // Shown once on first run, and again from the book button in the
+        // sidebar. Its key buttons lead into the setup modal or Settings.
+        async function openWelcome() {
+            if (!window.Welcome) return;
+            const apiKeys = await getAllApiKeys();
+            Welcome.show({
+                hasKeys: apiKeys.length > 0,
+                onSetupKey: showSetupModal,
+                onOpenKeySettings: () => {
+                    openSettingsPanel();
+                    switchSettingsTab('providers');
+                }
+            });
+        }
+
+        // =============================================
         // SETUP MODAL
         // =============================================
         function showSetupModal() {
@@ -2705,12 +2730,6 @@ Respond ONLY with the JSON object.`;
                 const card = document.createElement('div');
                 card.className = 'provider-option';
                 card.textContent = provider.name;
-                if (key === 'openrouter') {
-                    const badge = document.createElement('span');
-                    badge.className = 'provider-option-badge';
-                    badge.textContent = 'Recommended';
-                    card.appendChild(badge);
-                }
                 card.addEventListener('click', () => selectProviderForSetup(key));
                 providerSelection.appendChild(card);
             });
@@ -4878,6 +4897,12 @@ Respond ONLY with the JSON object.`;
                     mentionPopup.style.display = 'none';
                     return;
                 }
+            }
+            
+            if (e.key === 'Escape' && document.getElementById('reply-preview').classList.contains('active')) {
+                e.preventDefault();
+                hideReplyPreview();
+                return;
             }
             
             if (e.key === 'Enter' && !e.shiftKey && mentionPopup.style.display !== 'block') {

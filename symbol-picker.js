@@ -69,7 +69,7 @@ const CSS = `
   --sp-emoji-font:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif;
   color:var(--sp-text);
 }
-.sp-popover,.sp-popover *{font-family:'Satoshi',Inter,system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sp-popover,.sp-popover *{font-family:'tldream digits','Satoshi',Inter,system-ui,-apple-system,sans-serif;box-sizing:border-box}
 .sp-popover.sp-open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .sp-popover button{font:inherit;color:inherit}
 

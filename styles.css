@@ -1,5 +1,18 @@
 
+        /* Satoshi has tabular figures but no slashed zero, so digits (and only
+           digits — see unicode-range) come from a subset of Inter, which has both. */
+        @font-face {
+            font-family: 'tldream digits';
+            src: url('fonts/digits.woff2') format('woff2');
+            font-weight: 100 900;
+            font-display: swap;
+            unicode-range: U+0030-0039;
+        }
+
         :root {
+            --font-ui: 'tldream digits', 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --cp-font: 'tldream digits', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --brand-blue: #3d7eff;
             --primary-color: #4285F4;
             --selection-bg: #4285F4;
                     --background-color: #08090b;
@@ -27,7 +40,8 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: var(--font-ui);
+            font-variant-numeric: tabular-nums slashed-zero;
         }
 
         body {
@@ -238,11 +252,13 @@
             letter-spacing: -0.01em;
         }
 
+        /* The scroller spans the full width; the side padding draws the same
+           80% reading column as before, leaving gutter room for bot replies
+           to grow past the column (see .message-container.bot). */
         .chat-messages {
-            width: 80%;
-            margin: 0 auto;
+            width: 100%;
             flex: 1;
-            padding: 70px 15px 180px 15px;
+            padding: 70px calc(10% + 15px) 180px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -305,7 +321,11 @@
             align-self: flex-end;
         }
         
+        /* Bot replies get 1.6x the user bubble's 75% cap (120% of the
+           column), spilling evenly into both gutters. */
         .message-container.bot {
+            max-width: 120%;
+            margin-left: -10%;
             align-self: flex-start;
             flex-direction: row;
             align-items: flex-start;
@@ -459,10 +479,14 @@
         }
         
         .reply-preview.active {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .reply-preview-text {
+            flex: 1;
+            min-width: 0;
             font-size: 12px;
             opacity: 0.7;
             white-space: nowrap;
@@ -470,6 +494,37 @@
             text-overflow: ellipsis;
         }
         
+        .reply-clear {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            margin-right: -6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.2s var(--ease-spring);
+        }
+
+        .reply-clear:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-color);
+            transform: scale(1.06);
+        }
+
+        .reply-clear:focus-visible {
+            outline: 2px solid var(--brand-blue);
+            outline-offset: 2px;
+        }
+
+        .reply-clear svg {
+            width: 13px;
+            height: 13px;
+        }
+
         .close-reply {
             position: absolute;
             top: 5px;
@@ -1215,14 +1270,6 @@
             text-align: center;
             font-weight: 500;
             transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
-        }
-
-        .provider-option-badge {
-            display: block;
-            margin-top: 6px;
-            font-size: 11px;
-            font-weight: 500;
-            opacity: 0.7;
         }
 
         .provider-option:hover {
@@ -2014,7 +2061,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
-            font-family: 'Satoshi', sans-serif;
+            font-family: var(--font-ui);
             color: #c8cacd;
             text-align: left;
             transition: background 0.2s ease;
@@ -2256,7 +2303,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.15s ease, transform 0.15s ease;
-            font-family: 'Satoshi', sans-serif;
+            font-family: var(--font-ui);
             z-index: 30;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
@@ -2329,7 +2376,7 @@
             min-width: 34px;
             text-align: right;
             letter-spacing: 0.3px;
-            font-variant-numeric: tabular-nums;
+            font-variant-numeric: tabular-nums slashed-zero;
         }
 
         /* Waveform container */
@@ -2546,7 +2593,7 @@
         .context-popover-row .value {
             font-weight: 600;
             color: var(--text-color);
-            font-variant-numeric: tabular-nums;
+            font-variant-numeric: tabular-nums slashed-zero;
         }
 
         /* ===== Memory Checkpoint Bouncy Animation ===== */
@@ -3890,6 +3937,7 @@
         button:not(.color-swatch).send-btn,
         button:not(.color-swatch).pill-close,
         button:not(.color-swatch).close-reply,
+        button:not(.color-swatch).reply-clear,
         button:not(.color-swatch)#ltmListBackBtn,
         /* every ellipsis affordance is a circle */
         button:not(.color-swatch).conversation-more,
@@ -4706,7 +4754,7 @@
             display: inline-flex;
             align-items: baseline;
             padding-top: 1px;
-            font-family: 'Nunito', 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Nunito', 'tldream digits', 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.03em;
@@ -4716,7 +4764,7 @@
         /* every two letters share a neon; no glow at rest — hovering a
            letter lights it up and nudges it along to the next hue */
         .brand-letter {
-            --c: #4d9fff;
+            --c: var(--brand-blue);
             --c-hover: #ff5c48;
             font-family: inherit;
             color: var(--c);
@@ -4732,7 +4780,7 @@
 
         .brand-letter[data-pair="2"] {
             --c: #ffde59;
-            --c-hover: #4d9fff;
+            --c-hover: var(--brand-blue);
         }
 
         .brand-letter:hover {

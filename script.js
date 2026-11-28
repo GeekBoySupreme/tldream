@@ -3856,7 +3856,8 @@ Respond ONLY with the JSON object.`;
         }
 
         async function openConversation(conversationId) {
-            if (window.ImageStudio && String(currentConversationId) !== String(conversationId)) {
+            if (String(currentConversationId) === String(conversationId)) return;
+            if (window.ImageStudio) {
                 ImageStudio.closeCanvas();
             }
             currentConversationId = conversationId;

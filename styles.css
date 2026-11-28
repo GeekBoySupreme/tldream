@@ -252,13 +252,10 @@
             letter-spacing: -0.01em;
         }
 
-        /* The scroller spans the full width; the side padding draws the same
-           80% reading column as before, leaving gutter room for bot replies
-           to grow past the column (see .message-container.bot). */
         .chat-messages {
             width: 100%;
             flex: 1;
-            padding: 70px calc(10% + 15px) 180px;
+            padding: 70px max(4%, calc((100% - 910px) / 2)) 180px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -321,11 +318,9 @@
             align-self: flex-end;
         }
         
-        /* Bot replies get 1.6x the user bubble's 75% cap (120% of the
-           column), spilling evenly into both gutters. */
         .message-container.bot {
-            max-width: 120%;
-            margin-left: -10%;
+            width: 90%;
+            max-width: 90%;
             align-self: flex-start;
             flex-direction: row;
             align-items: flex-start;
@@ -366,6 +361,7 @@
         .message-container.bot .message {
             flex: 1;
             min-width: 0;
+            max-width: 100%;
         }
         
         .message:hover .message-actions {
@@ -3655,6 +3651,11 @@
         @media (max-width: 760px) {
             .composer-wrapper {
                 width: 94%;
+            }
+
+            .chat-messages {
+                padding-left: 3%;
+                padding-right: 3%;
             }
 
             #providers-list,

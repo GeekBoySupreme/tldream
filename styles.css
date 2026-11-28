@@ -1686,11 +1686,16 @@
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
         }
 
+        .memory-grid:has(.memory-empty-state) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .memory-empty-state {
             text-align: center;
             padding: 40px 20px;
             color: var(--text-secondary);
-            width: 100%;
         }
 
         .memory-empty-state-icon {
@@ -4740,6 +4745,18 @@
             margin: 0;
             font-weight: 400;
             line-height: 1;
+        }
+
+        #sidebar-brand {
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #sidebar-brand:focus-visible {
+            outline: 2px solid var(--brand-blue);
+            outline-offset: 4px;
+            border-radius: 4px;
         }
 
         .sidebar-brand-icon {

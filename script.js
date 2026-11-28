@@ -2548,7 +2548,7 @@ Respond ONLY with the JSON object.`;
             // First run: the welcome explains the app and leads into key setup.
             // After that, a missing key goes straight to the setup modal.
             if (window.Welcome && !Welcome.hasSeen()) {
-                await openWelcome();
+                await openWelcome({ manual: false });
             } else if (apiKeys.length === 0) {
                 showSetupModal();
             }
@@ -2579,7 +2579,14 @@ Respond ONLY with the JSON object.`;
 
             // Settings panel
             document.getElementById('settings-btn').addEventListener('click', openSettingsPanel);
-            document.getElementById('welcome-btn').addEventListener('click', openWelcome);
+            const sidebarBrand = document.getElementById('sidebar-brand');
+            sidebarBrand.addEventListener('click', openWelcome);
+            sidebarBrand.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openWelcome();
+                }
+            });
             document.getElementById('close-settings').addEventListener('click', closeSettingsPanel);
             
             // Close settings when clicking overlay background
@@ -2705,11 +2712,13 @@ Respond ONLY with the JSON object.`;
         // =============================================
         // Shown once on first run, and again from the book button in the
         // sidebar. Its key buttons lead into the setup modal or Settings.
-        async function openWelcome() {
+        async function openWelcome({ manual = true } = {}) {
             if (!window.Welcome) return;
             const apiKeys = await getAllApiKeys();
+            const hasKeys = apiKeys.length > 0;
             Welcome.show({
-                hasKeys: apiKeys.length > 0,
+                hasKeys,
+                allowClose: manual || hasKeys,
                 onSetupKey: showSetupModal,
                 onOpenKeySettings: () => {
                     openSettingsPanel();
@@ -2778,7 +2787,7 @@ Respond ONLY with the JSON object.`;
 
         function closeSettingsPanel() {
             document.getElementById('settings-overlay').classList.remove('open');
-            switchSettingsTab('bots');
+            setTimeout(() => switchSettingsTab('bots'), 400);
         }
 
         function switchSettingsTab(tabName) {
@@ -3761,7 +3770,7 @@ Respond ONLY with the JSON object.`;
                     <button class="conversation-more" aria-label="Conversation actions" title="Conversation actions"><i data-lucide="ellipsis"></i></button>
                     <div class="conversation-menu">
                         <button data-action="fork"><i data-lucide="split"></i><span>Fork</span></button>
-                        <button data-action="delete" class="delete"><span>Delete</span></button>
+                        <button data-action="delete" class="delete"><i data-lucide="trash-2"></i><span>Delete</span></button>
                     </div>
                 `;
                 const avatarEl = conversationItem.querySelector('.avatar');

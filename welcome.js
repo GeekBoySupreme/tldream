@@ -23,6 +23,7 @@ let isOpen = false;
 /**
  * @param {object} opts
  * @param {boolean} opts.hasKeys          whether any API key is already saved
+ * @param {boolean} [opts.allowClose]     allow dismissing via overlay click / Escape
  * @param {Function} opts.onSetupKey      opens the first-key setup modal
  * @param {Function} opts.onOpenKeySettings opens Settings at the API Keys tab
  */
@@ -36,7 +37,6 @@ function show(opts) {
     secondary.textContent = opts.hasKeys ? 'Manage API keys' : 'Open API key settings';
 
     overlay.hidden = false;
-    // let the hidden→shown change land before the transition starts
     requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('open')));
     isOpen = true;
     document.getElementById('welcome-primary').focus({ preventScroll: true });
@@ -52,10 +52,9 @@ function close(then) {
     if (then) then();
 }
 
-// Without a key the app can't answer, so leaving the welcome any way other
-// than the settings button lands on the key setup, as first runs did before.
 function dismiss() {
-    close(options && !options.hasKeys ? options.onSetupKey : null);
+    if (options && options.allowClose === false) return;
+    close();
 }
 
 function trapFocus(event) {
@@ -72,8 +71,6 @@ function trapFocus(event) {
     }
 }
 
-// Loaded at the end of <body>, after the markup, and before script.js can
-// call show() — so bind straight away rather than on DOMContentLoaded.
 function bind() {
     const overlay = document.getElementById('welcome-overlay');
     if (!overlay) return;
@@ -84,7 +81,6 @@ function bind() {
     document.getElementById('welcome-secondary').addEventListener('click', () => {
         close(options && options.onOpenKeySettings);
     });
-    document.getElementById('welcome-close').addEventListener('click', dismiss);
     overlay.addEventListener('mousedown', (event) => {
         if (event.target === overlay) dismiss();
     });

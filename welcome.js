@@ -30,8 +30,17 @@ let isOpen = false;
 function show(opts) {
     options = opts;
     const overlay = document.getElementById('welcome-overlay');
+    const primary = document.getElementById('welcome-primary');
     const primaryLabel = document.getElementById('welcome-primary-label');
     const secondary = document.getElementById('welcome-secondary');
+
+    const oldIcon = primary.querySelector('[data-lucide], svg');
+    if (oldIcon) {
+        const nextIcon = document.createElement('i');
+        nextIcon.setAttribute('data-lucide', opts.hasKeys ? 'wand-sparkles' : 'key-round');
+        oldIcon.replaceWith(nextIcon);
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
 
     primaryLabel.textContent = opts.hasKeys ? 'Start chatting' : 'Add your first API key';
     secondary.textContent = opts.hasKeys ? 'Manage API keys' : 'Open API key settings';
@@ -39,7 +48,7 @@ function show(opts) {
     overlay.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('open')));
     isOpen = true;
-    document.getElementById('welcome-primary').focus({ preventScroll: true });
+    primary.focus({ preventScroll: true });
 }
 
 function close(then) {
